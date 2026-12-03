@@ -43,7 +43,7 @@ header{position:sticky;top:0;z-index:25}
 .mnav:not([hidden]){display:block;background:#FFFFFF;border-top:1px solid #DED3BE;box-shadow:0 12px 24px -12px rgba(21,33,58,.25)}
 .logo-mark{width:44px !important;height:44px !important}
 .logo-word{font-size:17px !important;letter-spacing:2px !important}
-.mbar{transform:translateY(110%);transition:transform .3s ease}
+.mbar{transform:translateY(110%);transition:transform 250ms var(--ease-out)}
 .mbar.show{transform:none}
 .btn{width:100%;justify-content:center;text-align:center;box-sizing:border-box}
 .stones{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px !important}
@@ -56,13 +56,25 @@ header{position:sticky;top:0;z-index:25}
 .pane p[style*="display: flex"]{justify-content:center}
 #quote>div>div:first-child>div{margin-left:auto;margin-right:auto}
 }
+/* motion + interaction polish */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1)}
+.btn,.pill,.hamb{transition:transform 160ms var(--ease-out),filter 150ms ease}
+.btn:active,.pill:active,.hamb:active{transform:scale(0.97)}
+@media (hover:hover) and (pointer:fine){a{transition:color 150ms ease}.btn:hover{filter:brightness(1.08)}.btn[style*="#FFFFFF"]:hover,.btn[style*="#FEFFFF"]:hover{filter:brightness(0.97)}}
+.mnav:not([hidden]){transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out)}
+@starting-style{.mnav:not([hidden]){opacity:0;transform:translateY(-4px)}}
+.ticker{overflow:hidden;background:#15213A;color:#EDE4CF;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;padding:12px 0;white-space:nowrap}
+.ticker-track{display:inline-flex;animation:ticker 40s linear infinite;will-change:transform}
+.ticker-track span{padding-right:64px}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none;width:100%;justify-content:center}.ticker-track span[aria-hidden]{display:none}.btn,.pill,.hamb,.mbar,.mnav{transition:none !important}.btn:active{transform:none}}
 .mbar{display:none}
 @media (max-width:860px){.nav{display:none !important}.mbar{display:flex !important}.h1{font-size:34px !important}.sec{padding:64px 20px !important}}
 </style>
 </head>
 <body>
 <div style="background: #FAF6EE; color: #15181F; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6">
-<div style="background: #15213A; color: #EDE4CF; text-align: center; font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; padding: 10px 16px">Tracked, insured worldwide shipping  ·  Reply within one business day</div>
 <header style="background: #FFFFFF">
 <div style="position: relative; padding: 16px 32px; display: flex; align-items: center; gap: 24px">
 <div class="nav" style="flex: 1 1 0; display: flex; justify-content: flex-start; align-items: center">
@@ -99,7 +111,6 @@ header{position:sticky;top:0;z-index:25}
 </nav>
 <section id="top" class="split">
 <div class="pane"><div>
-<p style="margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: 2.4px; text-transform: uppercase; color: #7A5C24">Calibrated to size</p>
 <h1 class="h1" style="margin: 0 0 20px; font-family: Prata, Georgia, serif; font-weight: 400; font-size: 46px; line-height: 1.08; color: #15213A">Standard calibrated sizes</h1>
 <p style="margin: 0 0 30px; font-size: 18px; color: #3A3F4A; max-width: 560px">Calibrated stones fit standard settings without sorting. Find your shape and size below, then ask us for a quote.</p>
 <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: center"><a href="index.html?req=Price%20list#quote" class="btn" style="background: #15213A; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; padding: 15px 26px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Request a quote</a><a href="index.html" style="color: #15213A; font-size: 13px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; min-height: 48px; display: inline-flex; align-items: center">← Back to home</a></div>
@@ -117,9 +128,11 @@ header{position:sticky;top:0;z-index:25}
 <p style="margin: 24px 0 0; font-size: 13px; color: #565B66; text-align: center">Shown at relative scale: 1.5 mm, 2 mm, 3 mm, 4 mm, 5 mm and 6.5 mm rounds. Other shapes on request.</p>
 </div>
 </section>
+<div class="ticker" role="note" aria-label="Tracked, insured worldwide shipping. Reply within one business day."><div class="ticker-track"><span>Tracked, insured worldwide shipping  ·  Reply within one business day</span><span aria-hidden="true">Tracked, insured worldwide shipping  ·  Reply within one business day</span><span aria-hidden="true">Tracked, insured worldwide shipping  ·  Reply within one business day</span><span aria-hidden="true">Tracked, insured worldwide shipping  ·  Reply within one business day</span><span aria-hidden="true">Tracked, insured worldwide shipping  ·  Reply within one business day</span><span aria-hidden="true">Tracked, insured worldwide shipping  ·  Reply within one business day</span><span aria-hidden="true">Tracked, insured worldwide shipping  ·  Reply within one business day</span><span aria-hidden="true">Tracked, insured worldwide shipping  ·  Reply within one business day</span></div></div>
+
 <section class="sec" style="padding: 96px 24px; background: #F1EADB; border-top: 1px solid #DED3BE; ">
 <div style="max-width: 1240px; margin: 0 auto">
-<div style="text-align: center; margin-bottom: 36px"><p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 2.4px; text-transform: uppercase; color: #7A5C24">Size chart</p><h2 style="margin: 0 0 14px; font-family: Prata, Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.1; color: #15213A">All standard sizes</h2><p style="margin: 0 auto; font-size: 18px; color: #3A3F4A; max-width: 640px">Rounds are listed by diameter and other shapes by length × width, all in millimetres.</p></div>
+<div style="text-align: center; margin-bottom: 36px"><h2 style="margin: 0 0 14px; font-family: Prata, Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.1; color: #15213A">All standard sizes</h2><p style="margin: 0 auto; font-size: 18px; color: #3A3F4A; max-width: 640px">Rounds are listed by diameter and other shapes by length × width, all in millimetres.</p></div>
 <p style="margin: 0 auto 28px; max-width: 900px; font-size: 15px; background: #FFFFFF; border: 1px solid #DED3BE; color: #2A2F3A; padding: 16px 20px; box-sizing: border-box">Can't find the size you need in the table below, such as 1.5 mm or 2.5 mm rounds? Let us know. We will check what we can supply and send you a quote. <a href="index.html?req=Custom%20size%20or%20cut#quote" style="font-weight: 600">Contact us</a></p>
 <div style="max-width: 900px; margin: 0 auto; background: #FFFFFF; border: 1px solid #DED3BE; overflow-x: auto">
 <table style="width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px">
@@ -144,7 +157,6 @@ header{position:sticky;top:0;z-index:25}
 </section>
 <section class="sec" style="padding: 96px 24px; background: #FAF6EE; border-top: 1px solid #DED3BE; text-align: center">
 <div style="max-width: 720px; margin: 0 auto">
-<p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 2.4px; text-transform: uppercase; color: #7A5C24">Contact</p>
 <h2 style="margin: 0 0 14px; font-family: Prata, Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.1; color: #15213A">Ask for this month's price list</h2>
 <p style="margin: 0 0 32px; font-size: 18px; color: #3A3F4A">Send your size and colour requirements and we will reply within one business day with a quote and sample photos.</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
